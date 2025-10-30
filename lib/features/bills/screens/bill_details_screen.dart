@@ -256,6 +256,7 @@ class _BillDetailsScreenState extends ConsumerState<BillDetailsScreen> {
                             label: 'Delete',
                             isOutlined: true,
                             onPressed: () async {
+                              final navigator = Navigator.of(context);
                               final confirm = await showDialog<bool>(
                                 context: context,
                                 builder: (context) => AlertDialog(
@@ -281,8 +282,7 @@ class _BillDetailsScreenState extends ConsumerState<BillDetailsScreen> {
                                 ),
                               );
 
-                              if (confirm == true && mounted) {
-                                final navigator = Navigator.of(context);
+                              if (confirm == true) {
                                 await ref
                                     .read(billsProvider.notifier)
                                     .deleteBill(widget.billId);

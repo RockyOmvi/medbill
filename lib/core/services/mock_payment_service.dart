@@ -107,7 +107,7 @@ class MockPaymentService {
       await Future.delayed(const Duration(seconds: 1));
       return true;
     } catch (e) {
-      print('Subscription cancellation failed: $e');
+      debugPrint('Subscription cancellation failed: $e');
       return false;
     }
   }

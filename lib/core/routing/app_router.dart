@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:medbill/features/auth/providers/auth_providers.dart';
 import 'package:medbill/features/auth/screens/login_screen.dart';
 import 'package:medbill/features/auth/screens/signup_screen.dart';
 import 'package:medbill/features/bills/screens/bills_screen.dart';
@@ -13,7 +12,6 @@ import 'package:medbill/features/analytics/presentation/pages/analytics_dashboar
 import 'package:medbill/features/settings/screens/settings_screen.dart';
 import 'package:medbill/features/store/screens/store_setup_screen.dart';
 import 'package:medbill/features/cloud_sync/screens/cloud_sync_screen.dart';
-import 'package:medbill/features/auth/domain/auth_service.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Temporarily disable auth redirect for web compatibility

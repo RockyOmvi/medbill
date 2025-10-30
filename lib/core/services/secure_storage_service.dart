@@ -32,7 +32,7 @@ class SecureStorageService {
     final keyBytes = utf8.encode(key);
     final hmac = Hmac(sha256, keyBytes);
     final digest = hmac.convert(bytes);
-    return base64Url.encode(bytes) + '.' + base64Url.encode(digest.bytes);
+    return '${base64Url.encode(bytes)}.${base64Url.encode(digest.bytes)}';
   }
 
   /// Decrypt data for Windows platform

@@ -3,7 +3,7 @@ import 'dart:io';
 /// Script to patch Windows plugin files to exclude flutter_secure_storage_windows
 /// This is needed because the plugin requires ATL/MFC which is not available in VS Build Tools
 void main() {
-  print('Patching Windows plugin files...');
+  stdout.writeln('Patching Windows plugin files...');
   
   // Patch generated_plugins.cmake
   final cmakeFile = File('windows/flutter/generated_plugins.cmake');
@@ -14,7 +14,7 @@ void main() {
       '  # flutter_secure_storage_windows # Excluded - requires ATL/MFC\n',
     );
     cmakeFile.writeAsStringSync(content);
-    print('✓ Patched generated_plugins.cmake');
+    stdout.writeln('✓ Patched generated_plugins.cmake');
   }
   
   // Patch generated_plugin_registrant.cc
@@ -35,9 +35,9 @@ void main() {
     );
     
     registrantFile.writeAsStringSync(content);
-    print('✓ Patched generated_plugin_registrant.cc');
+    stdout.writeln('✓ Patched generated_plugin_registrant.cc');
   }
   
-  print('Windows plugin files patched successfully!');
-  print('Note: Using SecureStorageService with SharedPreferences on Windows instead.');
+  stdout.writeln('Windows plugin files patched successfully!');
+  stdout.writeln('Note: Using SecureStorageService with SharedPreferences on Windows instead.');
 }

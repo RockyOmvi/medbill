@@ -52,6 +52,8 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
       _isProcessing = true;
     });
 
+    final messenger = ScaffoldMessenger.of(context);
+
     try {
       final analysis = await ref.read(billAnalysisProvider(imagePath).future);
       final validation = await ref.read(billValidationProvider(analysis).future);
@@ -60,11 +62,9 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
         _showResultsDialog(analysis, validation);
       }
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error processing image: $e')),
-        );
-      }
+      messenger.showSnackBar(
+        SnackBar(content: Text('Error processing image: $e')),
+      );
     } finally {
       setState(() {
         _isProcessing = false;
@@ -118,17 +118,17 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
           ),
           FilledButton(
             onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final navigator = Navigator.of(context);
+              final router = GoRouter.of(context);
               // Create bill
               final billsNotifier = ref.read(billsProvider.notifier);
 
               final currentStore = await ref.read(currentStoreProvider.future);
               if (currentStore == null) {
-                if (mounted) {
-                  final messenger = ScaffoldMessenger.of(context);
-                  messenger.showSnackBar(
-                    const SnackBar(content: Text('Please set up your store first')),
-                  );
-                }
+                messenger.showSnackBar(
+                  const SnackBar(content: Text('Please set up your store first')),
+                );
                 return;
               }
 
@@ -145,13 +145,9 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
                 distributorName: isDistributor ? analysis['distributor_name'] : null,
               );
 
-              final navigator = Navigator.of(context);
-              final router = GoRouter.of(context);
               await billsNotifier.addBill(bill);
-              if (mounted) {
-                navigator.pop(); // Close dialog
-                router.go('/');
-              }
+              navigator.pop(); // Close dialog
+              router.go('/');
             },
             child: const Text('Save'),
           ),
@@ -203,16 +199,14 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
         onPressed: _isProcessing
             ? null
             : () async {
+                final messenger = ScaffoldMessenger.of(context);
                 try {
                   final image = await _controller!.takePicture();
                   await _processImage(image.path);
                 } catch (e) {
-                  if (mounted) {
-                    final messenger = ScaffoldMessenger.of(context);
-                    messenger.showSnackBar(
-                      SnackBar(content: Text('Error taking picture: $e')),
-                    );
-                  }
+                  messenger.showSnackBar(
+                    SnackBar(content: Text('Error taking picture: $e')),
+                  );
                 }
               },
         child: Icon(_isProcessing ? Icons.hourglass_empty : Icons.camera),
