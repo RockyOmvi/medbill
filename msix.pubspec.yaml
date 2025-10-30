@@ -1,0 +1,11 @@
+msix_config:
+  display_name: MedBill
+  publisher_display_name: Your Company Name
+  identity_name: com.medbill.app
+  msix_version: 1.0.0.0
+  logo_path: assets\icons\app_icon.png
+  capabilities: internetClient, webcam
+  certificate_path: C:\Certificates\medbill.pfx
+  certificate_password: YourCertificatePassword
+  publisher: CN=Your Company Name, O=Your Company Name, C=IN
+  store: true

@@ -1,0 +1,25 @@
+# MSix Packaging Configuration
+msix_config:
+  display_name: MedBill
+  publisher_display_name: Your Company Name
+  identity_name: com.medbill.app
+  publisher: CN=YourCompanyName
+  msix_version: 1.0.0.0
+  architecture: x64
+  capabilities: "internetClient,webcam,microphone"
+  certificate_path: windows/packaging/certificate.pfx
+  certificate_password: ${CERTIFICATE_PASSWORD}
+  # icons
+  logo_path: assets/icons/app_icon.png
+  start_menu_icon_path: assets/icons/app_icon.png
+  tile_icon_path: assets/icons/app_icon.png
+  
+  # Store
+  store: true
+  
+  # languages
+  languages: en-us
+  
+  # build
+  build_windows: true
+  min_version: 10.0.17763.0
